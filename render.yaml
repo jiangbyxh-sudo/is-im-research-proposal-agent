@@ -19,3 +19,7 @@ services:
         value: "1"
       - key: PROPOSAL_RETRIEVAL_POLICY_V2
         value: "1"
+      - key: PROPOSAL_RETRIEVAL_TIMEOUT
+        value: "8"
+      - key: PROPOSAL_RETRIEVAL_RETRIES
+        value: "0"

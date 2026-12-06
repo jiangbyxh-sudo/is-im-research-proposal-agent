@@ -115,6 +115,9 @@ async function refreshApiState() {
       field.disabled = true;
     }
     apiMessage.textContent = '模型综合与开题生成可在本地版使用。';
+    $('[aria-labelledby="start-title"] .page-intro p:last-child')?.replaceChildren(
+      '选择研究方向和论文数量，即可试用匿名文献检索。模型综合与开题生成可在本地版使用。'
+    );
     $('#retrieval-api-message').textContent = '公开预览使用匿名检索额度。';
     $('#view-settings .page-intro p:last-child').textContent = '公开预览支持匿名文献检索。';
   }
