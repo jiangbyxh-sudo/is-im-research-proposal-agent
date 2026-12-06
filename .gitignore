@@ -1,0 +1,25 @@
+# Secrets and local configuration
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python runtime artifacts
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.venv/
+**/venv/
+
+# Frontend dependencies and transient files
+**/node_modules/
+*.tmp
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large generated API traces stay local; publish summaries and review artifacts.
+02-任务/**/验收证据/**/traces/

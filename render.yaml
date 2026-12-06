@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: is-im-research-proposal-preview
+    runtime: python
+    plan: free
+    branch: codex/render-preview
+    autoDeployTrigger: off
+    buildCommand: >-
+      python -c "import runpy; app = runpy.run_path('03-交付物/01-Demo/01-current/server.py');
+      assert app['public_catalog']()['direction_count'] == 61;
+      assert app['load_direction_profiles']();
+      assert app['JOURNAL_REGISTRY_PATH'].is_file()"
+    startCommand: >-
+      env -u DEEPSEEK_API_KEY -u OPENALEX_API_KEY -u SEMANTIC_SCHOLAR_API_KEY
+      python -u '03-交付物/01-Demo/01-current/server.py' --host 0.0.0.0 --port "$PORT"
+    healthCheckPath: /api/health
+    envVars:
+      - key: PROPOSAL_RENDER_PREVIEW
+        value: "1"
+      - key: PROPOSAL_RETRIEVAL_POLICY_V2
+        value: "1"
